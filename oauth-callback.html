@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authorization Callback — Z-City</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #code {
+    display: block;
+    background: #1c2126;
+    border: 1px solid #2c333a;
+    border-radius: 6px;
+    padding: 16px;
+    margin: 12px 0 0;
+    color: #ff9c33;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 1rem;
+    word-break: break-all;
+    user-select: all;
+  }
+  .err { color: #ff6b6b; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Authorization</h1>
+  <p class="tagline">TikTok redirect target for the Z-City publishing tool</p>
+</header>
+
+<div id="out"><p>Reading authorization response&hellip;</p></div>
+
+<footer>
+  <a href="index.html">Home</a>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var q = new URLSearchParams(window.location.search);
+  var out = document.getElementById('out');
+  var code = q.get('code');
+  var error = q.get('error');
+
+  if (error) {
+    out.innerHTML = '<h2>Authorization failed</h2>' +
+      '<p class="err">' + error + '</p>' +
+      '<p>' + (q.get('error_description') || '') + '</p>';
+    return;
+  }
+
+  if (!code) {
+    out.innerHTML = '<h2>Nothing to show</h2>' +
+      '<p>This page is the OAuth redirect target for our internal publishing ' +
+      'tool. Open it through the authorization flow, not directly.</p>';
+    return;
+  }
+
+  out.innerHTML = '<h2>Authorization code</h2>' +
+    '<p>Paste this into the publishing tool to finish connecting the account. ' +
+    'It expires within a few minutes.</p>' +
+    '<code id="code"></code>' +
+    '<p>State: <code style="display:inline;background:none;padding:0;font-size:.9rem">' +
+    (q.get('state') || '(none)') + '</code></p>';
+  document.getElementById('code').textContent = code;
+})();
+</script>
+</body>
+</html>
