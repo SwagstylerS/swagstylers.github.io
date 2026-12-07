@@ -1,123 +1,258 @@
+/* Zity17 site. Same look as the server's loading screen
+   (SwagstylerS/loadingscreen): Roboto, near-black ground, hairline rules,
+   white and grey type, one accent per side read off the posters. */
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(fonts/roboto.woff2) format("woff2");
+}
+
 :root {
-  --bg: #14181c;
-  --panel: #1c2126;
-  --line: #2c333a;
-  --text: #c9d1d9;
-  --dim: #8b949e;
-  --accent: #ff9c33;
-  --accent-dim: #b36d1f;
+  --ink: #eceae6;
+  --ink2: #a3a7ac;
+  --ink3: #6c7075;
+  --line: rgba(255, 255, 255, 0.15);
+  --rebel: #f07a1c;
+  --combine: #3ab0ee;
+  --ground: #050607;
+  --panel: rgba(9, 11, 13, 0.7);
+  --accent: var(--rebel);
 }
 
 * { box-sizing: border-box; }
 
+html { background: var(--ground); }
+
 body {
   margin: 0;
-  padding: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  line-height: 1.65;
+  background: transparent;   /* the poster glow sits between html and the page */
+  color: var(--ink);
+  font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-.wrap {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 48px 24px 80px;
+/* ---------- behind the page: the poster on show, as light only ---------- */
+
+.glow, .glass {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
 }
+.glow {
+  background: center / cover no-repeat;
+  filter: blur(40px);
+  transform: scale(1.1);
+  opacity: 0;
+  transition: opacity 1.2s ease-out;
+}
+.glow.on { opacity: 1; }
+.glass { background: rgba(5, 6, 7, 0.82); }
+
+/* ---------- frame ---------- */
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 56px 28px 72px;
+}
+
+.label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  line-height: 1.2;
+}
+
+/* the wordmark: Z in the city's cyan, 17 in the resistance's orange */
+.brand {
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand .z { color: var(--combine); }
+.brand .n { color: var(--rebel); }
 
 header {
   border-bottom: 1px solid var(--line);
-  padding-bottom: 24px;
-  margin-bottom: 32px;
+  padding-bottom: 28px;
+  margin-bottom: 36px;
 }
 
 h1 {
-  margin: 0 0 8px;
-  font-size: 2.4rem;
-  letter-spacing: 0.02em;
-  color: #fff;
+  margin: 10px 0 0;
+  font-size: 3.5rem;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  color: var(--ink);
 }
 
 h2 {
-  margin: 36px 0 12px;
-  font-size: 1.25rem;
-  color: #fff;
-  border-left: 3px solid var(--accent);
-  padding-left: 12px;
+  margin: 44px 0 14px;
+  padding-top: 16px;
+  border-top: 2px solid var(--accent);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
 }
+h2.cp, .cp h2 { --accent: var(--combine); }
 
 .tagline {
-  margin: 0;
-  color: var(--dim);
-  font-size: 1.05rem;
+  margin: 18px 0 0;
+  color: var(--ink2);
+  font-size: 1.2rem;
+  line-height: 1.45;
 }
+
+p { margin: 0 0 14px; }
+
+/* ---------- the poster frame ---------- */
+
+.poster {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--panel);
+  outline: 1px solid var(--line);
+  overflow: hidden;
+  margin: 0 0 36px;
+}
+.poster img, .poster i {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: center / cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.7s ease-out;
+}
+.poster img.on, .poster i.on { opacity: 1; }
+.poster img:only-child { opacity: 1; }
+
+/* ---------- connect ---------- */
 
 .connect {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 20px 24px;
-  margin: 28px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+  margin: 32px 0;
 }
 
-.connect .label {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--dim);
-  margin-bottom: 6px;
-}
+.connect .label { margin-bottom: 10px; }
 
-.connect code {
+.connect > code {
   display: block;
-  font-size: 1.35rem;
-  color: var(--accent);
-  font-family: "Consolas", "Monaco", monospace;
+  font-family: "Roboto", sans-serif;
+  font-size: 2rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
   word-break: break-all;
 }
 
 .connect .hint {
   margin: 14px 0 0;
-  font-size: 0.9rem;
-  color: var(--dim);
+  font-size: 0.95rem;
+  color: var(--ink2);
 }
 
-.connect .hint code {
-  display: inline;
-  font-size: 0.9rem;
-  color: var(--text);
+code {
+  font-family: "Consolas", "Monaco", monospace;
+  font-size: 0.92em;
+  color: var(--ink);
 }
 
-a { color: var(--accent); }
-a:hover { color: #ffb866; }
+a { color: var(--ink); text-decoration-color: var(--ink3); text-underline-offset: 3px; }
+a:hover { color: var(--rebel); text-decoration-color: currentColor; }
 
-ul { padding-left: 22px; }
-li { margin-bottom: 6px; }
+/* square bullets, as on the loading screen */
+ul { list-style: none; padding: 0; margin: 0 0 14px; }
+li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 7px;
+  line-height: 1.45;
+}
+li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+}
+.cp li::before { background: var(--combine); }
 
+ol { padding-left: 22px; }
+ol li { padding-left: 4px; }
+ol li::before { display: none; }
+
+/* a square, hairline button: no radius, no fill until hovered */
 .btn {
   display: inline-block;
-  background: var(--accent-dim);
-  color: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
   text-decoration: none;
-  padding: 11px 22px;
-  border-radius: 5px;
-  font-weight: 600;
-  margin-top: 8px;
+  padding: 12px 24px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  transition: border-color 0.15s, background 0.15s;
 }
-.btn:hover { background: var(--accent); color: #14181c; }
+.btn:hover {
+  color: var(--ink);
+  border-color: var(--rebel);
+  background: rgba(240, 122, 28, 0.12);
+}
 
 footer {
-  margin-top: 56px;
-  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 32px;
+  margin-top: 64px;
+  padding-top: 18px;
   border-top: 1px solid var(--line);
-  font-size: 0.88rem;
-  color: var(--dim);
+  font-size: 0.875rem;
+  color: var(--ink2);
 }
-footer a { margin-right: 16px; }
+footer a { color: var(--ink2); text-decoration: none; }
+footer a:hover { color: var(--ink); }
 
-.legal p, .legal li { color: var(--text); }
+.legal p, .legal li { color: var(--ink); }
+.legal h1 { font-size: 2.75rem; }
+.legal h2 { font-size: 1.3rem; }
 .legal .meta {
-  color: var(--dim);
+  color: var(--ink2);
   font-size: 0.92rem;
   margin-bottom: 28px;
+}
+
+/* arriving: once, then still */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.wrap > * { animation: rise 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.wrap > *:nth-child(2) { animation-delay: 0.06s; }
+.wrap > *:nth-child(3) { animation-delay: 0.12s; }
+@media (prefers-reduced-motion: reduce) {
+  .wrap > *, .glow, .poster img, .poster i { animation: none; transition: none; }
+}
+
+@media (max-width: 600px) {
+  .wrap { padding: 32px 18px 56px; }
+  h1 { font-size: 2.5rem; }
+  .connect > code { font-size: 1.5rem; }
 }
