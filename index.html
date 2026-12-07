@@ -3,17 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Z-City — Half-Life 2 Garry's Mod Server</title>
-<meta name="description" content="Z-City is a Half-Life 2 themed Garry's Mod roleplay and combat server. Join at 136.243.35.156:27021.">
+<title>Zity17 (Z-City) — Half-Life 2 Garry's Mod Server</title>
+<meta name="description" content="Zity17 is a Half-Life 2 Garry's Mod server. One long round, two sides: hold the city as Civil Protection or survive the wilds as the Resistance.">
+<meta name="theme-color" content="#050607">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zity17">
+<meta property="og:title" content="Zity17 — Half-Life 2 Garry's Mod Server">
+<meta property="og:description" content="City vs Outlands. A Combine city and the wilds around it, on one map. Join at 136.243.35.156:27021.">
+<meta property="og:url" content="https://swagstylers.github.io/">
+<meta property="og:image" content="https://swagstylers.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zity17: a Civil Protection officer and a rebel aim at each other under the words City vs Outlands">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://swagstylers.github.io/og.jpg">
+<link rel="preload" href="fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="glow on" id="glow-a" style="background-image:url(posters/03_frontier.webp)"></div>
+<div class="glow" id="glow-b"></div>
+<div class="glass"></div>
+
 <div class="wrap">
 
 <header>
-  <h1>Z-City</h1>
-  <p class="tagline">A Half-Life 2 themed Garry's Mod server. City 17 rounds, Combine units, and a whole lot of chaos.</p>
+  <div class="label"><span class="brand"><span class="z">Z</span>ity<span class="n">17</span></span> &nbsp;·&nbsp; formerly Z-City</div>
+  <h1>Zity17</h1>
+  <p class="tagline">A Half-Life 2 Garry's Mod server. The city and the wilds, one map, one long round. Pick a side.</p>
 </header>
+
+<div class="poster" id="poster">
+  <img class="on" src="posters/03_frontier.webp" alt="City vs Outlands: a Civil Protection officer and a rebel aim at each other" width="1280" height="720">
+</div>
 
 <div class="connect">
   <div class="label">Connect</div>
@@ -50,5 +72,39 @@ types — Combine crackdowns, resistance uprisings, and everything in between.</
 </footer>
 
 </div>
+
+<script>
+/* The faction posters, one at a time, the same way the loading screen shows
+   them: each is fetched while the one before it is on show and only switched
+   to once it has arrived. The blurred copy behind the page follows it. */
+(function () {
+  var list = ["03_frontier", "02_resistance", "01_civil_protection", "06_overwatch",
+    "05_divisions", "07_citizen", "08_helix", "10_absolute_cinema", "04_logo", "09_join"];
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var frame = document.getElementById("poster");
+  var glows = [document.getElementById("glow-a"), document.getElementById("glow-b")];
+  var shown = frame.querySelector("img"), at = 0, g = 0;
+  function next() {
+    var n = (at + 1) % list.length, src = "posters/" + list[n] + ".webp";
+    var img = new Image();
+    img.onload = function () {
+      setTimeout(function () {
+        img.alt = "";
+        frame.appendChild(img);
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          img.className = "on"; shown.className = "";
+          var old = shown; shown = img; setTimeout(function () { old.remove(); }, 800);
+          g = 1 - g;
+          glows[g].style.backgroundImage = "url(" + src + ")";
+          glows[g].className = "glow on"; glows[1 - g].className = "glow";
+          at = n; next();
+        }); });
+      }, 7000);
+    };
+    img.src = src;
+  }
+  next();
+})();
+</script>
 </body>
 </html>
