@@ -45,27 +45,44 @@
   var code = q.get('code');
   var error = q.get('error');
 
+  // Every URL value goes in as text, never as markup.
+  function el(tag, text, cls) {
+    var e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  }
+  function show() {
+    out.textContent = '';
+    for (var i = 0; i < arguments.length; i++) out.appendChild(arguments[i]);
+  }
+
   if (error) {
-    out.innerHTML = '<h2>Authorization failed</h2>' +
-      '<p class="err">' + error + '</p>' +
-      '<p>' + (q.get('error_description') || '') + '</p>';
+    show(el('h2', 'Authorization failed'),
+         el('p', error, 'err'),
+         el('p', q.get('error_description') || ''));
     return;
   }
 
   if (!code) {
-    out.innerHTML = '<h2>Nothing to show</h2>' +
-      '<p>This page is the OAuth redirect target for our internal publishing ' +
-      'tool. Open it through the authorization flow, not directly.</p>';
+    show(el('h2', 'Nothing to show'),
+         el('p', 'This page is the OAuth redirect target for our internal publishing ' +
+                 'tool. Open it through the authorization flow, not directly.'));
     return;
   }
 
-  out.innerHTML = '<h2>Authorization code</h2>' +
-    '<p>Paste this into the publishing tool to finish connecting the account. ' +
-    'It expires within a few minutes.</p>' +
-    '<code id="code"></code>' +
-    '<p>State: <code style="display:inline;background:none;padding:0;font-size:.9rem">' +
-    (q.get('state') || '(none)') + '</code></p>';
-  document.getElementById('code').textContent = code;
+  var codeEl = el('code', code);
+  codeEl.id = 'code';
+  var stateEl = el('code', q.get('state') || '(none)');
+  stateEl.style.cssText = 'display:inline;background:none;padding:0;font-size:.9rem';
+  var stateP = el('p', 'State: ');
+  stateP.appendChild(stateEl);
+
+  show(el('h2', 'Authorization code'),
+       el('p', 'Paste this into the publishing tool to finish connecting the account. ' +
+               'It expires within a few minutes.'),
+       codeEl,
+       stateP);
 })();
 </script>
 </body>
